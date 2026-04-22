@@ -1,0 +1,21 @@
+steps:
+  # Build the image using the latest cache
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/agentic-mlops:latest', '.']
+
+  # Push to Google Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/agentic-mlops:latest']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'agentic-mlops-api'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/agentic-mlops:latest'
+      - '--region'
+      - 'us-central1'
+      - '--allow-unauthenticated'
