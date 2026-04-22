@@ -1,0 +1,28 @@
+# Environments
+.env
+.env.local
+.env.*.local
+
+# GCP/Firebase secrets
+firebase-service-account.json
+*-service-account.json
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv
+venv/
+env/
+.env/
+
+# Mac
+.DS_Store
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env
+frontend/.env.local

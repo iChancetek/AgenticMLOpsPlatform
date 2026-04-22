@@ -1,0 +1,25 @@
+# Firebase App Hosting Configuration
+# This maps the expected Node environment variables securely to the Next.js runtime.
+
+# Replace secret values mapped in Google Secret Manager to be surfaced via App Hosting.
+env:
+  - variable: DATABASE_URL
+    secret: DATABASE_URL
+  - variable: FIREBASE_SERVICE_ACCOUNT
+    secret: FIREBASE_SERVICE_ACCOUNT
+
+  # Public Firebase Configuration
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: "AIzaSyCC9Vuhk2KPPMyedFrazTG3cRbufntFe9I"
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: "agenticaimlopsplatform.firebaseapp.com"
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "agenticaimlopsplatform"
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: "agenticaimlopsplatform.firebasestorage.app"
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "740442827603"
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: "1:740442827603:web:a8bd9138b3d7aa52ef4fa6"
+  - variable: NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+    value: "G-VB2ZR7DBVY"
